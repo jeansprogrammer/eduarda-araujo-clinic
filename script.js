@@ -163,15 +163,19 @@ function initBooking() {
     const req = ++slotsReq;
     box.innerHTML = '<p class="hint">Buscando horários…</p>';
     try {
-      const { slots, taken = [] } = await api(`/horarios-livres?data=${st.date}&servicos=${[...st.sel].join(',')}`);
+      const { slots, taken = [], short = [] } = await api(`/horarios-livres?data=${st.date}&servicos=${[...st.sel].join(',')}`);
       if (req !== slotsReq) return;
       if (st.time && !slots.includes(st.time)) { st.time = null; renderSum(); }
-      const all = [...slots.map(t => ({ t, free: true })), ...taken.map(t => ({ t, free: false }))]
+      const all = [...slots.map(t => ({ t, free: true })), ...taken.map(t => ({ t, free: false })), ...short.map(t => ({ t, free: false, short: true }))]
         .sort((a, b) => a.t.localeCompare(b.t));
       box.innerHTML = all.length
-        ? all.map(({ t, free }) => free
+        ? all.map(({ t, free, short: sh }) => free
             ? `<button class="slot ${st.time === t ? 'on' : ''}" data-t="${t}">${t}</button>`
-            : `<button class="slot" data-t="${t}" disabled title="Horário já reservado">${t}</button>`).join('')
+            : sh
+              ? `<button class="slot slot--short" data-t="${t}" disabled title="Indisponível: o serviço excede o tempo antes do próximo agendamento">${t}</button>`
+              : `<button class="slot" data-t="${t}" disabled title="Horário já reservado">${t}</button>`).join('')
+          + (short.length ? `<p class="slot-legend"><i class="lg-short"></i>Indisponível: o serviço escolhido (${dur(sumOf('mins'))}) excede o tempo livre antes do próximo agendamento.</p>` : '')
+          + (taken.length ? '<p class="slot-legend"><i class="lg-taken"></i>Horário já reservado.</p>' : '')
           + (slots.length ? '' : '<p class="hint" style="width:100%">Sem horários disponíveis nesta data. Tente outro dia.</p>')
         : '<p class="hint">Sem horários disponíveis nesta data. Tente outro dia.</p>';
     } catch (e) {

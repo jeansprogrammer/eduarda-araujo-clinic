@@ -49,7 +49,7 @@ async function setPrice(id, { price }) {
 }
 
 /* ---------- Horários livres ---------- */
-async function freeSlots(date, need, ignoreId = 0, taken = null) {
+async function freeSlots(date, need, ignoreId = 0, taken = null, short = null) {
   const today = nowLocal();
   if (date < today.date) return [];
   const wd = new Date(date + 'T12:00:00Z').getUTCDay();
@@ -70,7 +70,13 @@ async function freeSlots(date, need, ignoreId = 0, taken = null) {
   for (const h of hours) {
     for (let t = toMin(h.a); t + need <= toMin(h.b); t += 30) {
       if (t < minStart) continue;
-      if (blocked.some(([x, y]) => t < y && t + need > x)) { if (taken) taken.push(hhmm(t)); continue; }
+      const hit = blocked.filter(([x, y]) => t < y && t + need > x);
+      if (hit.length) {
+        // início dentro de um bloqueio = reservado; senão, só o serviço não cabe antes do próximo
+        const bucket = hit.some(([x]) => t >= x) ? taken : short;
+        if (bucket) bucket.push(hhmm(t));
+        continue;
+      }
       out.push(hhmm(t));
     }
   }
@@ -84,9 +90,9 @@ async function slotsRoute(q) {
   const [r] = await sql`SELECT COALESCE(SUM(minutes),0)::int AS m, COUNT(*)::int AS n
                         FROM services WHERE active AND id = ANY(${ids})`;
   if (r.n !== ids.length) bad('Serviço inválido');
-  const taken = [];
-  const slots = await freeSlots(data, r.m, 0, taken);
-  return { slots, taken };
+  const taken = [], short = [];
+  const slots = await freeSlots(data, r.m, 0, taken, short);
+  return { slots, taken, short };
 }
 
 /* ---------- Agendar (cliente) ---------- */
