@@ -49,7 +49,7 @@ async function setPrice(id, { price }) {
 }
 
 /* ---------- Horários livres ---------- */
-async function freeSlots(date, need, ignoreId = 0) {
+async function freeSlots(date, need, ignoreId = 0, taken = null) {
   const today = nowLocal();
   if (date < today.date) return [];
   const wd = new Date(date + 'T12:00:00Z').getUTCDay();
@@ -70,7 +70,7 @@ async function freeSlots(date, need, ignoreId = 0) {
   for (const h of hours) {
     for (let t = toMin(h.a); t + need <= toMin(h.b); t += 30) {
       if (t < minStart) continue;
-      if (blocked.some(([x, y]) => t < y && t + need > x)) continue;
+      if (blocked.some(([x, y]) => t < y && t + need > x)) { if (taken) taken.push(hhmm(t)); continue; }
       out.push(hhmm(t));
     }
   }
@@ -84,7 +84,9 @@ async function slotsRoute(q) {
   const [r] = await sql`SELECT COALESCE(SUM(minutes),0)::int AS m, COUNT(*)::int AS n
                         FROM services WHERE active AND id = ANY(${ids})`;
   if (r.n !== ids.length) bad('Serviço inválido');
-  return { slots: await freeSlots(data, r.m) };
+  const taken = [];
+  const slots = await freeSlots(data, r.m, 0, taken);
+  return { slots, taken };
 }
 
 /* ---------- Agendar (cliente) ---------- */

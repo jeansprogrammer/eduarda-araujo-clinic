@@ -25,8 +25,8 @@ async function api(path, opts = {}) {
 /* ============ DADOS (lista de reserva; a oficial vem de /api/servicos) ============ */
 let SERVICES = [
   { id: 'man_ped',  name: 'Manicure + Pedicure',      desc: 'Cutilagem delicada, cuidado para pés e esmaltação clássica.',         price: 35,  mins: 90 },
-  { id: 'mani',  name: 'Manicure',      desc: 'Cutilagem delicada e esmaltação clássica.',         price: 20,  mins: 50 },
-  { id: 'pedi',  name: 'Pedicure',                  desc: 'Cuidado completo para pés leves e macios.',         price: 20,  mins: 50 },
+  { id: 'mani',  name: 'Manicure',      desc: 'Cutilagem delicada e esmaltação clássica.',         price: 20,  mins: 60 },
+  { id: 'pedi',  name: 'Pedicure',                  desc: 'Cuidado completo para pés leves e macios.',         price: 20,  mins: 60 },
   { id: 'gel_m',   name: 'Cutilagem + Esmaltação em gel (mão)',         desc: 'Cor intensa e brilho que dura até 3 semanas.',      price: 50,  mins: 60 },
   { id: 'gel_p',   name: 'Cutilagem + Esmaltação em gel (pé)',         desc: 'Cor intensa e brilho que dura até 3 semanas.',      price: 50,  mins: 60 },
   { id: 'plast', name: 'Plásticas dos pés + Pedicure',      desc: 'Tratamento completo para renovar, suavizar e cuidar dos pés.',              price: 45, mins: 90 },
@@ -163,11 +163,16 @@ function initBooking() {
     const req = ++slotsReq;
     box.innerHTML = '<p class="hint">Buscando horários…</p>';
     try {
-      const { slots } = await api(`/horarios-livres?data=${st.date}&servicos=${[...st.sel].join(',')}`);
+      const { slots, taken = [] } = await api(`/horarios-livres?data=${st.date}&servicos=${[...st.sel].join(',')}`);
       if (req !== slotsReq) return;
       if (st.time && !slots.includes(st.time)) { st.time = null; renderSum(); }
-      box.innerHTML = slots.length
-        ? slots.map(t => `<button class="slot ${st.time === t ? 'on' : ''}" data-t="${t}">${t}</button>`).join('')
+      const all = [...slots.map(t => ({ t, free: true })), ...taken.map(t => ({ t, free: false }))]
+        .sort((a, b) => a.t.localeCompare(b.t));
+      box.innerHTML = all.length
+        ? all.map(({ t, free }) => free
+            ? `<button class="slot ${st.time === t ? 'on' : ''}" data-t="${t}">${t}</button>`
+            : `<button class="slot" data-t="${t}" disabled title="Horário já reservado">${t}</button>`).join('')
+          + (slots.length ? '' : '<p class="hint" style="width:100%">Sem horários disponíveis nesta data. Tente outro dia.</p>')
         : '<p class="hint">Sem horários disponíveis nesta data. Tente outro dia.</p>';
     } catch (e) {
       if (req === slotsReq) box.innerHTML = `<p class="hint">${e.message}</p>`;
