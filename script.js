@@ -24,22 +24,22 @@ async function api(path, opts = {}) {
 
 /* ============ DADOS (lista de reserva; a oficial vem de /api/servicos) ============ */
 let SERVICES = [
-  { id: 'man_ped',  name: 'Manicure + Pedicure',      desc: 'Cutilagem delicada, cuidado para pés e esmaltação clássica.',         price: 35,  mins: 90 },
-  { id: 'mani',  name: 'Manicure',      desc: 'Cutilagem delicada e esmaltação clássica.',         price: 20,  mins: 60 },
-  { id: 'pedi',  name: 'Pedicure',                  desc: 'Cuidado completo para pés leves e macios.',         price: 20,  mins: 60 },
-  { id: 'gel_m',   name: 'Cutilagem + Esmaltação em gel (mão)',         desc: 'Cor intensa e brilho que dura até 3 semanas.',      price: 50,  mins: 60 },
-  { id: 'gel_p',   name: 'Cutilagem + Esmaltação em gel (pé)',         desc: 'Cor intensa e brilho que dura até 3 semanas.',      price: 50,  mins: 60 },
-  { id: 'plast', name: 'Plásticas dos pés + Pedicure',      desc: 'Tratamento completo para renovar, suavizar e cuidar dos pés.',              price: 45, mins: 90 },
-  { id: 'esm_m', name: 'Esmaltação tradicional (mão)', desc: 'Cores clássicas, brilho e acabamento delicado para suas mãos.',         price: 10, mins: 30 },
-  { id: 'esm_p',  name: 'Esmaltação tradicional (pé)',                 desc: 'Unhas dos pés com cor, brilho e acabamento impecável.',   price: 10,  mins: 30 },
+  { id: 'man_ped', name: 'Manicure + Pedicure', desc: 'Cutilagem delicada, cuidado para pés e esmaltação clássica.', price: 35, mins: 90 },
+  { id: 'mani', name: 'Manicure', desc: 'Cutilagem delicada e esmaltação clássica.', price: 20, mins: 60 },
+  { id: 'pedi', name: 'Pedicure', desc: 'Cuidado completo para pés leves e macios.', price: 20, mins: 60 },
+  { id: 'gel_m', name: 'Cutilagem + Esmaltação em gel (mão)', desc: 'Cor intensa e brilho que dura até 3 semanas.', price: 50, mins: 60 },
+  { id: 'gel_p', name: 'Cutilagem + Esmaltação em gel (pé)', desc: 'Cor intensa e brilho que dura até 3 semanas.', price: 50, mins: 60 },
+  { id: 'plast', name: 'Plásticas dos pés + Pedicure', desc: 'Tratamento completo para renovar, suavizar e cuidar dos pés.', price: 45, mins: 90 },
+  { id: 'esm_m', name: 'Esmaltação tradicional (mão)', desc: 'Cores clássicas, brilho e acabamento delicado para suas mãos.', price: 10, mins: 30 },
+  { id: 'esm_p', name: 'Esmaltação tradicional (pé)', desc: 'Unhas dos pés com cor, brilho e acabamento impecável.', price: 10, mins: 30 },
 ];
 
 const STORIES = [
-  { name: 'Gel',         slides: [{ t: 'Esmaltação em gel', img: '../static/gel1.jpeg', c: ['#EFE3D4', '#DBBAA5'] }, { img: '../static/gel2.jpeg', c: ['#DBBAA5', '#9D7D62'] }, { img: '../static/gel3.jpeg', c: ['#DBBAA5', '#9D7D62'] }, { img: '../static/gel4.jpeg', c: ['#DBBAA5', '#9D7D62'] }, { img: '../static/gel5.jpeg', c: ['#DBBAA5', '#9D7D62'] }] },
+  { name: 'Gel', slides: [{ t: 'Esmaltação em gel', img: '../static/gel1.jpeg', c: ['#EFE3D4', '#DBBAA5'] }, { img: '../static/gel2.jpeg', c: ['#DBBAA5', '#9D7D62'] }, { img: '../static/gel3.jpeg', c: ['#DBBAA5', '#9D7D62'] }, { img: '../static/gel4.jpeg', c: ['#DBBAA5', '#9D7D62'] }, { img: '../static/gel5.jpeg', c: ['#DBBAA5', '#9D7D62'] }] },
   { name: 'Alongamento', slides: [{ t: 'Alongamento em fibra', c: ['#9D7D62', '#593D29'] }, { t: 'Formato perfeito', c: ['#DBBAA5', '#593D29'] }] },
-  { name: 'Spa dos Pés',    slides: [{ t: 'Pés cuidados', c: ['#B89E5D', '#593D29'] }, { t: 'Detalhes únicos', c: ['#EFE3D4', '#B89E5D'] }] },
+  { name: 'Spa dos Pés', slides: [{ t: 'Pés cuidados', c: ['#B89E5D', '#593D29'] }, { t: 'Detalhes únicos', c: ['#EFE3D4', '#B89E5D'] }] },
   { name: 'Francesinha', slides: [{ t: 'Francesinha clássica', c: ['#EFE3D4', '#9D7D62'] }, { t: 'Elegância atemporal', c: ['#DBBAA5', '#B89E5D'] }] },
-  { name: 'Pedicure',    slides: [{ t: 'Beleza nos pés', c: ['#DBBAA5', '#9D7D62'] }, { t: 'Spa dos pés', c: ['#9D7D62', '#EFE3D4'] }] },
+  { name: 'Pedicure', slides: [{ t: 'Beleza nos pés', c: ['#DBBAA5', '#9D7D62'] }, { t: 'Spa dos pés', c: ['#9D7D62', '#EFE3D4'] }] },
 ];
 
 const REVIEWS = [
@@ -111,6 +111,50 @@ function initHome() {
   });
 }
 
+function addToCalendar({ titulo, data, hora, mins, descricao, local }) {
+  const start = new Date(`${data}T${hora}:00-03:00`); // Garanhuns (America/Recife)
+  const end = new Date(start.getTime() + mins * 60000);
+  const z = d => d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+  const esc = s => String(s).replace(/\\/g, '\\\\').replace(/\n/g, '\\n').replace(/,/g, '\\,').replace(/;/g, '\\;');
+
+  const ics = [
+    'BEGIN:VCALENDAR',
+    'VERSION:2.0',
+    'PRODID:-//Thais Mendes Nails//Agendamento//PT',
+    'CALSCALE:GREGORIAN',
+    'METHOD:PUBLISH',
+    'BEGIN:VEVENT',
+    `UID:${Date.now()}-${data}${hora.replace(':', '')}@thaismendesnails`,
+    `DTSTAMP:${z(new Date())}`,
+    `DTSTART:${z(start)}`,
+    `DTEND:${z(end)}`,
+    `SUMMARY:${esc(titulo)}`,
+    `DESCRIPTION:${esc(descricao)}`,
+    `LOCATION:${esc(local)}`,
+    'BEGIN:VALARM',
+    'TRIGGER:-PT1H',
+    'ACTION:DISPLAY',
+    'DESCRIPTION:Seu horário é daqui a 1 hora',
+    'END:VALARM',
+    'BEGIN:VALARM',
+    'TRIGGER:-P1D',
+    'ACTION:DISPLAY',
+    'DESCRIPTION:Seu horário é amanhã',
+    'END:VALARM',
+    'END:VEVENT',
+    'END:VCALENDAR'
+  ].join('\r\n');
+
+  const url = URL.createObjectURL(new Blob([ics], { type: 'text/calendar;charset=utf-8' }));
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'agendamento-thais-nails.ics';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 2000);
+}
+
 /* ============ AGENDAMENTO (agendamento.html) ============ */
 function initBooking() {
   const st = { sel: new Set(), date: null, time: null };
@@ -170,13 +214,13 @@ function initBooking() {
         .sort((a, b) => a.t.localeCompare(b.t));
       box.innerHTML = all.length
         ? all.map(({ t, free, short: sh }) => free
-            ? `<button class="slot ${st.time === t ? 'on' : ''}" data-t="${t}">${t}</button>`
-            : sh
-              ? `<button class="slot slot--short" data-t="${t}" disabled title="Indisponível: o serviço excede o tempo antes do próximo agendamento">${t}</button>`
-              : `<button class="slot" data-t="${t}" disabled title="Horário já reservado">${t}</button>`).join('')
-          + (short.length ? `<p class="slot-legend"><i class="lg-short"></i>Indisponível: o serviço escolhido (${dur(sumOf('mins'))}) excede o tempo livre antes do próximo agendamento.</p>` : '')
-          + (taken.length ? '<p class="slot-legend"><i class="lg-taken"></i>Horário já reservado.</p>' : '')
-          + (slots.length ? '' : '<p class="hint" style="width:100%">Sem horários disponíveis nesta data. Tente outro dia.</p>')
+          ? `<button class="slot ${st.time === t ? 'on' : ''}" data-t="${t}">${t}</button>`
+          : sh
+            ? `<button class="slot slot--short" data-t="${t}" disabled title="Indisponível: o serviço excede o tempo antes do próximo agendamento">${t}</button>`
+            : `<button class="slot" data-t="${t}" disabled title="Horário já reservado">${t}</button>`).join('')
+        + (short.length ? `<p class="slot-legend"><i class="lg-short"></i>Indisponível: o serviço escolhido (${dur(sumOf('mins'))}) excede o tempo livre antes do próximo agendamento.</p>` : '')
+        + (taken.length ? '<p class="slot-legend"><i class="lg-taken"></i>Horário já reservado.</p>' : '')
+        + (slots.length ? '' : '<p class="hint" style="width:100%">Sem horários disponíveis nesta data. Tente outro dia.</p>')
         : '<p class="hint">Sem horários disponíveis nesta data. Tente outro dia.</p>';
     } catch (e) {
       if (req === slotsReq) box.innerHTML = `<p class="hint">${e.message}</p>`;
@@ -239,6 +283,15 @@ function initBooking() {
     const msgProf = `Olá, Thaís! Sou ${nome} e acabei de agendar pelo site:\n\n💅 ${servicos.join(', ')}\n📅 ${longDate(st.date)}\n🕐 ${st.time}\n💰 ${fmt(sumOf('price'))}\n📱 ${$('#tel').value}`;
     const waUrl = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msgProf)}`;
     $('#okWa').href = waUrl;
+    const calInfo = {
+      titulo: 'Thaís Mendes Nails 💅',
+      data: st.date,
+      hora: st.time,
+      mins: sumOf('mins'),
+      descricao: `Serviços: ${servicos.join(', ')}\nValor: ${fmt(sumOf('price'))}\nProfissional: Thaís Mendes\n\nComo chegar: https://maps.app.goo.gl/Ee2ZS3hciagg1hJS7`,
+      local: 'R. Livramento, 56 - Boa Vista, Garanhuns - PE, 55292-740'
+    };
+    $('#okCal').onclick = () => addToCalendar(calInfo);
     if (wa) wa.location.href = waUrl;
     $('#bkForm').hidden = true; $('#bkOk').hidden = false;
     scrollTo({ top: 0, behavior: 'smooth' });
