@@ -1,7 +1,9 @@
 /* ============ CONFIGURAÇÃO ============ */
 const CONFIG = {
-  whatsapp: '5587991938088', // WhatsApp da profissional (DDI+DDD+número)
-  webhook: ''                // URL do n8n / Evolution API / Z-API que dispara a mensagem
+  whatsapp: '5587991938088',
+  webhook: '',
+  endereco: 'Rua X, nº, Bairro, Garanhuns - PE, CEP', // ⚠️ preencher
+  mapa: ''                                            // ⚠️ link do Google Maps
 };
 
 /* ============ UTILITÁRIOS ============ */
@@ -276,13 +278,14 @@ function initBooking() {
     const msgProf = `Olá, Eduarda! Sou ${nome} e acabei de agendar pelo site:\n\n✨ ${servicos.join(', ')}\n📅 ${longDate(st.date)}\n🕐 ${st.time}\n💰 ${fmt(sumOf('price'))}\n📱 ${$('#tel').value}`;
     const waUrl = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msgProf)}`;
     $('#okWa').href = waUrl;
-    const calInfo = {
+        const calInfo = {
       titulo: 'Eduarda Araujo Beauty Clinic ✨',
       data: st.date,
       hora: st.time,
       mins: sumOf('mins'),
-      descricao: `Serviços: ${servicos.join(', ')}\nValor: ${fmt(sumOf('price'))}\nProfissional: Eduarda Araujo\n\nComo chegar: https://maps.app.goo.gl/Ee2ZS3hciagg1hJS7`,
-      local: 'R. Livramento, 56 - Boa Vista, Garanhuns - PE, 55292-740'
+      descricao: `Serviços: ${servicos.join(', ')}\nValor: ${fmt(sumOf('price'))}\nProfissional: Eduarda Araujo` +
+        (CONFIG.mapa ? `\n\nComo chegar: ${CONFIG.mapa}` : ''),
+      local: CONFIG.endereco
     };
     $('#okCal').onclick = () => addToCalendar(calInfo);
     $('#bkForm').hidden = true; $('#bkOk').hidden = false;
