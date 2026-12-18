@@ -1,6 +1,6 @@
 /* ============ CONFIGURAÇÃO ============ */
 const CONFIG = {
-  whatsapp: '5587981113576', // WhatsApp da profissional (DDI+DDD+número)
+  whatsapp: '5587991938088', // WhatsApp da profissional (DDI+DDD+número)
   webhook: ''                // URL do n8n / Evolution API / Z-API que dispara a mensagem
 };
 
@@ -24,29 +24,24 @@ async function api(path, opts = {}) {
 
 /* ============ DADOS (lista de reserva; a oficial vem de /api/servicos) ============ */
 let SERVICES = [
-  { id: 'man_ped', name: 'Manicure + Pedicure', desc: 'Cutilagem delicada, cuidado para pés e esmaltação clássica.', price: 35, mins: 90 },
-  { id: 'mani', name: 'Manicure', desc: 'Cutilagem delicada e esmaltação clássica.', price: 20, mins: 60 },
-  { id: 'pedi', name: 'Pedicure', desc: 'Cuidado completo para pés leves e macios.', price: 20, mins: 60 },
-  { id: 'gel_m', name: 'Cutilagem + Esmaltação em gel (mão)', desc: 'Cor intensa e brilho que dura até 3 semanas.', price: 50, mins: 60 },
-  { id: 'gel_p', name: 'Cutilagem + Esmaltação em gel (pé)', desc: 'Cor intensa e brilho que dura até 3 semanas.', price: 50, mins: 60 },
-  { id: 'plast', name: 'Plásticas dos pés + Pedicure', desc: 'Tratamento completo para renovar, suavizar e cuidar dos pés.', price: 45, mins: 90 },
-  { id: 'esm_m', name: 'Esmaltação tradicional (mão)', desc: 'Cores clássicas, brilho e acabamento delicado para suas mãos.', price: 10, mins: 30 },
-  { id: 'esm_p', name: 'Esmaltação tradicional (pé)', desc: 'Unhas dos pés com cor, brilho e acabamento impecável.', price: 10, mins: 30 },
+  { id: 'limpeza', name: 'Limpeza de pele', desc: 'Remove impurezas e cravos e deixa a pele renovada e luminosa.', price: 120, mins: 90 },
+  { id: 'design', name: 'Design de sobrancelha', desc: 'Formato desenhado para valorizar o seu rosto.', price: 40, mins: 60 },
+  { id: 'design_henna', name: 'Design de sobrancelha com henna', desc: 'Preenche falhas e dá definição com efeito natural.', price: 45, mins: 60 },
+  { id: 'design_tintura', name: 'Design de sobrancelha com tintura', desc: 'Cor uniforme e fios realçados por mais tempo.', price: 55, mins: 60 },
 ];
 
 const STORIES = [
-  { name: 'Gel', slides: [{ t: 'Esmaltação em gel', img: '../static/gel1.jpeg', c: ['#EFE3D4', '#DBBAA5'] }, { img: '../static/gel2.jpeg', c: ['#DBBAA5', '#9D7D62'] }, { img: '../static/gel3.jpeg', c: ['#DBBAA5', '#9D7D62'] }, { img: '../static/gel4.jpeg', c: ['#DBBAA5', '#9D7D62'] }, { img: '../static/gel5.jpeg', c: ['#DBBAA5', '#9D7D62'] }] },
-  { name: 'Alongamento', slides: [{ t: 'Alongamento em fibra', c: ['#9D7D62', '#593D29'] }, { t: 'Formato perfeito', c: ['#DBBAA5', '#593D29'] }] },
-  { name: 'Spa dos Pés', slides: [{ t: 'Pés cuidados', c: ['#B89E5D', '#593D29'] }, { t: 'Detalhes únicos', c: ['#EFE3D4', '#B89E5D'] }] },
-  { name: 'Francesinha', slides: [{ t: 'Francesinha clássica', c: ['#EFE3D4', '#9D7D62'] }, { t: 'Elegância atemporal', c: ['#DBBAA5', '#B89E5D'] }] },
-  { name: 'Pedicure', slides: [{ t: 'Beleza nos pés', c: ['#DBBAA5', '#9D7D62'] }, { t: 'Spa dos pés', c: ['#9D7D62', '#EFE3D4'] }] },
+  { name: 'Design', slides: [{ t: 'Design de sobrancelha', c: ['#ECE9E3', '#7B7D74'] }, { t: 'Formato ideal', c: ['#D9B5A0', '#4E5049'] }] },
+  { name: 'Henna', slides: [{ t: 'Design com henna', c: ['#D9B5A0', '#B87350'] }, { t: 'Antes e depois', c: ['#ECE9E3', '#B87350'] }] },
+  { name: 'Tintura', slides: [{ t: 'Design com tintura', c: ['#A9AAA2', '#4E5049'] }, { t: 'Fios realçados', c: ['#ECE9E3', '#7B7D74'] }] },
+  { name: 'Limpeza', slides: [{ t: 'Limpeza de pele', c: ['#F3E4DA', '#B87350'] }, { t: 'Pele renovada', c: ['#ECE9E3', '#9A5D3F'] }] },
 ];
 
 const REVIEWS = [
-  ['Atendimento impecável! Minhas unhas duraram muito, e o acabamento é perfeito.', 'Luciene A.'],
-  ['Ambiente aconchegante, super pontual e cuidadosa. Já virei cliente fiel.', 'Kely S.'],
-  ['Melhor alongamento que já fiz. Natural, leve e lindo demais!', 'M. Jamile'],
-  ['Agendei pelo site em segundos e o resultado superou minhas expectativas.', 'Joelma M.'],
+  ['Minhas sobrancelhas nunca ficaram tão bonitas e naturais!', 'Cliente 1'],
+  ['Atendimento delicado e ambiente muito aconchegante.', 'Cliente 2'],
+  ['A limpeza de pele deixou meu rosto renovado. Recomendo!', 'Cliente 3'],
+  ['Agendei pelo site em segundos. Super prático!', 'Cliente 4'],
 ];
 
 /* ============ PÁGINA INICIAL (index.html) ============ */
@@ -58,7 +53,7 @@ function initHome() {
   $('#rev').innerHTML = REVIEWS.map((r, i) => `
     <article><div class="stars" aria-label="5 estrelas">${'<img src="static/ico-estrela.svg" alt="" width="18" height="18">'.repeat(5)}</div>
     <p>“${r[0]}”</p>
-    <div class="who" style="display:flex;flex-direction:row;align-items:center;gap:.9rem;margin-top:1.4rem"><img src="static/avatar-${i + 1}.png" alt="${r[1]}" width="48" height="48" loading="lazy" style="width:48px;height:48px;min-width:48px;border-radius:50%;object-fit:cover;aspect-ratio:1/1;flex:none;border:2px solid #B89E5D" onerror="this.style.display='none'"><b>${r[1]}</b></div></article>`).join('');
+    <div class="who" style="display:flex;flex-direction:row;align-items:center;gap:.9rem;margin-top:1.4rem"><img src="static/avatar-${i + 1}.png" alt="${r[1]}" width="48" height="48" loading="lazy" style="width:48px;height:48px;min-width:48px;border-radius:50%;object-fit:cover;aspect-ratio:1/1;flex:none;border:2px solid #B87350" onerror="this.style.display='none'"><b>${r[1]}</b></div></article>`).join('');
 
   const bgOf = s => s.img ? `url(${s.img})` : `linear-gradient(160deg,${s.c[0]},${s.c[1]})`;
   $('#hl').innerHTML = STORIES.map((s, i) => `
@@ -120,11 +115,11 @@ function addToCalendar({ titulo, data, hora, mins, descricao, local }) {
   const ics = [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
-    'PRODID:-//Thais Mendes Nails//Agendamento//PT',
+    'PRODID:-//Eduarda Araujo Beauty Clinic//Agendamento//PT',
     'CALSCALE:GREGORIAN',
     'METHOD:PUBLISH',
     'BEGIN:VEVENT',
-    `UID:${Date.now()}-${data}${hora.replace(':', '')}@thaismendesnails`,
+    `UID:${Date.now()}-${data}${hora.replace(':', '')}@studioeduardaarauj`,
     `DTSTAMP:${z(new Date())}`,
     `DTSTART:${z(start)}`,
     `DTEND:${z(end)}`,
@@ -148,7 +143,7 @@ function addToCalendar({ titulo, data, hora, mins, descricao, local }) {
   const url = URL.createObjectURL(new Blob([ics], { type: 'text/calendar;charset=utf-8' }));
   const a = document.createElement('a');
   a.href = url;
-  a.download = 'agendamento-thais-nails.ics';
+  a.download = 'agendamento-eduarda-araujo.ics';
   document.body.appendChild(a);
   a.click();
   a.remove();
@@ -259,7 +254,7 @@ function initBooking() {
     const btn = $('#confirm'); btn.disabled = true; btn.textContent = 'Enviando…';
     const nome = $('#nome').value.trim(), tel = $('#tel').value.replace(/\D/g, '');
     const servicos = [...st.sel].map(id => SERVICES.find(s => s.id === id).name);
-    const mensagem = `Olá, ${nome}! ✨\nSeu agendamento na *Thaís Mendes Nails* foi recebido:\n\n💅 ${servicos.join(', ')}\n📅 ${longDate(st.date)}\n🕐 ${st.time}\n💰 ${fmt(sumOf('price'))}\n\nQualquer dúvida, é só responder esta mensagem. Te espero! 🤎`;
+    const mensagem = `Olá, ${nome}! ✨\nSeu agendamento na *Eduarda Araujo Beauty Clinic* foi recebido:\n\n✨ ${servicos.join(', ')}\n📅 ${longDate(st.date)}\n🕐 ${st.time}\n💰 ${fmt(sumOf('price'))}\n\nQualquer dúvida, é só responder esta mensagem. Te espero! 🤎`;
     const payload = { nome, whatsapp: '55' + tel, servicos, duracao_min: sumOf('mins'), total: sumOf('price'), data: st.date, hora: st.time, mensagem };
 
     try {
@@ -277,16 +272,16 @@ function initBooking() {
       catch (_) { /* segue para a tela de sucesso; a cliente ainda pode usar o botão do WhatsApp */ }
     }
 
-    $('#okTxt').textContent = `${nome.split(' ')[0]}, seu horário para ${longDate(st.date)} às ${st.time} está reservado! Toque no botão abaixo para avisar a Thaís no WhatsApp e confirmar com ela.`;
-    const msgProf = `Olá, Thaís! Sou ${nome} e acabei de agendar pelo site:\n\n💅 ${servicos.join(', ')}\n📅 ${longDate(st.date)}\n🕐 ${st.time}\n💰 ${fmt(sumOf('price'))}\n📱 ${$('#tel').value}`;
+    $('#okTxt').textContent = `${nome.split(' ')[0]}, seu horário para ${longDate(st.date)} às ${st.time} está reservado! Toque no botão abaixo para avisar a Eduarda no WhatsApp e confirmar com ela.`;
+    const msgProf = `Olá, Eduarda! Sou ${nome} e acabei de agendar pelo site:\n\n✨ ${servicos.join(', ')}\n📅 ${longDate(st.date)}\n🕐 ${st.time}\n💰 ${fmt(sumOf('price'))}\n📱 ${$('#tel').value}`;
     const waUrl = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msgProf)}`;
     $('#okWa').href = waUrl;
     const calInfo = {
-      titulo: 'Thaís Mendes Nails 💅',
+      titulo: 'Eduarda Araujo Beauty Clinic ✨',
       data: st.date,
       hora: st.time,
       mins: sumOf('mins'),
-      descricao: `Serviços: ${servicos.join(', ')}\nValor: ${fmt(sumOf('price'))}\nProfissional: Thaís Mendes\n\nComo chegar: https://maps.app.goo.gl/Ee2ZS3hciagg1hJS7`,
+      descricao: `Serviços: ${servicos.join(', ')}\nValor: ${fmt(sumOf('price'))}\nProfissional: Eduarda Araujo\n\nComo chegar: https://maps.app.goo.gl/Ee2ZS3hciagg1hJS7`,
       local: 'R. Livramento, 56 - Boa Vista, Garanhuns - PE, 55292-740'
     };
     $('#okCal').onclick = () => addToCalendar(calInfo);

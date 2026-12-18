@@ -1,9 +1,37 @@
-:root{
-  --cream:#EFE3D4; --rose:#DBBAA5; --taupe:#9D7D62; --brown:#593D29; --gold:#B89E5D;
-  --bg:#FBF7F2; --ink:#3b2a1c; --muted:#8a7565; --line:#e8dccd;
-  --serif:"Cormorant Garamond","Playfair Display",Georgia,"Times New Roman",serif;
-  --sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
-  --r:20px;
+:root {
+  /* Marca */
+  --primary: #7B7D74;
+  --primary-dark: #4E5049;
+  --primary-light: #A9AAA2;
+
+  /* Destaque */
+  --accent: #B87350;
+  --accent-hover: #9A5D3F;
+  --accent-soft: #F3E4DA;
+  --accent-mid: #D9B5A0;
+
+  /* Fundos e texto */
+  --bg: #F7F5F1;
+  --bg-alt: #ECE9E3;
+  --surface: #FFFFFF;
+  --text: #1F201C;
+  --text-muted: #6B6D66;
+  --border: #DAD8D2;
+
+  /* Nomes antigos ligados à paleta nova */
+  --brown: var(--primary-dark);
+  --cream: var(--bg-alt);
+  --gold: var(--accent);
+  --rose: var(--accent-mid);
+  --taupe: var(--primary);
+  --line: var(--border);
+  --muted: var(--text-muted);
+  --ink: var(--text);
+  --r: 22px;
+
+  /* Fontes (a logo usa serifa de alto contraste) */
+  --serif: 'Cormorant Garamond', Georgia, serif;
+  --sans: 'Montserrat', system-ui, sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 [hidden]{display:none!important}
@@ -185,3 +213,19 @@ footer small{display:block;margin-top:2.5rem;opacity:.55;font-size:.75rem}
 .stars{display:flex;gap:.25rem}
 footer .links span,footer .links a{display:inline-flex;align-items:center;gap:.6rem}
 .ico-s{width:34px;height:34px;padding:6px;border-radius:50%;background:var(--cream);flex:none}
+
+/* Destaque Bronze Rosé */
+.card .meta b,.opt em{color:var(--accent)}
+.btn:hover{background:var(--accent-hover)}
+.day.on,.slot.on{background:var(--accent);border-color:var(--accent)}
+.opt:has(input:checked){border-color:var(--accent);background:var(--accent-soft)}
+.opt input{accent-color:var(--accent)}
+
+/* Horários: não cabe x reservado */
+.slot:disabled{background:var(--slot-taken)}
+.slot--short:disabled{text-decoration:none;opacity:.75;border-style:dashed;border-color:var(--accent);background:var(--slot-short);color:var(--accent-hover)}
+.slot--short::before{content:"⏱ "}
+.slot-legend{width:100%;display:flex;align-items:center;gap:.5rem;font-size:.8rem;color:var(--muted);margin-top:.3rem}
+.slot-legend i{width:18px;height:18px;border-radius:50%;flex:none;border:1.5px solid var(--line)}
+.lg-short{background:var(--slot-short);border:1.5px dashed var(--accent)!important}
+.lg-taken{background:var(--slot-taken)}

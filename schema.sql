@@ -1,4 +1,4 @@
--- Thaís Mendes Nails: schema para Neon (PostgreSQL)
+-- Eduarda Araujo Beauty Clinic: schema para Neon (PostgreSQL)
 CREATE EXTENSION IF NOT EXISTS btree_gist;
 
 -- Profissional (login do painel). Guarde SEMPRE o hash (bcrypt/argon2), nunca a senha.
@@ -11,7 +11,7 @@ CREATE TABLE admin_users (
 
 -- Serviços (a profissional edita preço; o resto é com você)
 CREATE TABLE services (
-  id          TEXT PRIMARY KEY,               -- ex.: 'gel'
+  id          TEXT PRIMARY KEY,               -- ex.: 'design'
   name        TEXT NOT NULL,
   description TEXT NOT NULL DEFAULT '',
   price       NUMERIC(10,2) NOT NULL CHECK (price >= 0),
@@ -81,20 +81,16 @@ CREATE TABLE appointment_services (
 
 -- ========== DADOS INICIAIS ==========
 INSERT INTO services (id, name, description, price, minutes, sort_order) VALUES
-('gel',   'Esmaltação em gel',         'Cor intensa e brilho que dura até 3 semanas.',    55,  60,  1),
-('trad',  'Manicure tradicional',      'Cutilagem delicada e esmaltação clássica.',       30,  45,  2),
-('pedi',  'Pedicure',                  'Cuidado completo para pés leves e macios.',       40,  60,  3),
-('fibra', 'Alongamento em fibra',      'Formato perfeito, leve e resistente.',            180, 150, 4),
-('manut', 'Manutenção do alongamento', 'Reposição e acabamento a cada 15–20 dias.',       120, 120, 5),
-('bind',  'Blindagem',                 'Reforço que protege e fortalece a unha natural.', 80,  90,  6),
-('art',   'Nail art',                  'Decorações, francesinha, pedrarias e mais.',      25,  30,  7),
-('spa',   'Spa dos pés',               'Esfoliação, hidratação e massagem relaxante.',    70,  60,  8);
+('limpeza',        'Limpeza de pele',                   'Remove impurezas e cravos e deixa a pele renovada e luminosa.', 120, 90, 1),
+('design',         'Design de sobrancelha',             'Formato desenhado para valorizar o seu rosto.',                 40,  60, 2),
+('design_henna',   'Design de sobrancelha com henna',   'Preenche falhas e dá definição com efeito natural.',            45,  60, 3),
+('design_tintura', 'Design de sobrancelha com tintura', 'Cor uniforme e fios realçados por mais tempo.',                 55,  60, 4);
 
--- Seg–Sex 09–12 e 14–18 · Sáb 09–13 · Domingo fechado
+-- Seg–Sex 09–12 e 14–18 · Sáb 09–13 · Domingo fechado (ajuste depois pelo painel)
 INSERT INTO working_hours (weekday, start_time, end_time)
 SELECT d, t.s::time, t.e::time
-FROM generate_series(1,5) d, (VALUES ('09:00','12:00'),('14:00','18:00')) AS t(s,e);
-INSERT INTO working_hours (weekday, start_time, end_time) VALUES (6,'09:00','13:00');
+FROM generate_series(1,5) d, (VALUES ('08:00','12:00'),('13:00','18:00')) AS t(s,e);
+INSERT INTO working_hours (weekday, start_time, end_time) VALUES (6,'08:00','13:00');
 
--- Login da profissional: gere o hash na API (bcrypt) e rode:
+-- Login da profissional: gere o hash com bcryptjs e rode:
 -- INSERT INTO admin_users (email, password_hash) VALUES ('email@dela.com', '$2b$10$...');
