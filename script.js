@@ -49,7 +49,7 @@ const STORIES = [
     { t: 'Design com tintura', img: 'static/stories/tintura-1.jpeg', c: ['#A9AAA2', '#4E5049'] }, 
     /*{ t: 'Fios realçados', img: 'static/stories/design-1.jpeg', c: ['#ECE9E3', '#7B7D74'] }*/] },
   { name: 'Brow', cover: 'static/stories/brow-capa.jpeg', slides: [
-    { t: 'Brow Lumination', img: 'static/stories/brow-1.jpeg', c: ['#F3E4DA', '#B87350'] }, 
+    { t: 'Brow Lamination', img: 'static/stories/brow-1.jpeg', c: ['#F3E4DA', '#B87350'] }, 
     /*{ t: 'Pele renovada', img: 'static/stories/design-1.jpeg', c: ['#ECE9E3', '#9A5D3F'] }*/] },
 ];
 
