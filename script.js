@@ -2,8 +2,8 @@
 const CONFIG = {
   whatsapp: '5587991938088',
   webhook: '',
-  endereco: 'Rua X, nº, Bairro, Garanhuns - PE, CEP', // ⚠️ preencher
-  mapa: ''                                            // ⚠️ link do Google Maps
+  endereco: 'R. João F. da Costa, 25 - Francisco Simão Dos Santos Figueira, Garanhuns - PE, 55291-110', // preencher
+  mapa: 'https://maps.app.goo.gl/fE99aynwLseNLngTA'                                            // link do Google Maps
 };
 
 const SAVE_KEY = 'ea_cliente';
@@ -39,14 +39,22 @@ let SERVICES = [
 ];
 
 const STORIES = [
-  { name: 'Design', slides: [{ t: 'Design de sobrancelha', c: ['#ECE9E3', '#7B7D74'] }, { t: 'Formato ideal', c: ['#D9B5A0', '#4E5049'] }] },
-  { name: 'Henna', slides: [{ t: 'Design com henna', c: ['#D9B5A0', '#B87350'] }, { t: 'Antes e depois', c: ['#ECE9E3', '#B87350'] }] },
-  { name: 'Tintura', slides: [{ t: 'Design com tintura', c: ['#A9AAA2', '#4E5049'] }, { t: 'Fios realçados', c: ['#ECE9E3', '#7B7D74'] }] },
-  { name: 'Limpeza', slides: [{ t: 'Limpeza de pele', c: ['#F3E4DA', '#B87350'] }, { t: 'Pele renovada', c: ['#ECE9E3', '#9A5D3F'] }] },
+  { name: 'Design', cover: 'static/stories/design-capa.jpeg', slides: [
+    { t: 'Design de sobrancelha', img: 'static/stories/design-1.jpeg',  c: ['#ECE9E3', '#7B7D74'] },
+    /*{ t: 'Formato ideal',         img: 'static/stories/design-2.jpeg',   c: ['#D9B5A0', '#4E5049'] }*/] },
+  { name: 'Henna', cover: 'static/stories/henna-capa.jpeg', slides: [
+    { t: 'Design com henna', img: 'static/stories/henna-1.jpeg', c: ['#D9B5A0', '#B87350'] }, 
+    /*{ t: 'Antes e depois', img: 'static/stories/design-1.jpeg', c: ['#ECE9E3', '#B87350'] }*/] },
+  { name: 'Tintura', cover: 'static/stories/tintura-capa.jpeg', slides: [
+    { t: 'Design com tintura', img: 'static/stories/tintura-1.jpeg', c: ['#A9AAA2', '#4E5049'] }, 
+    /*{ t: 'Fios realçados', img: 'static/stories/design-1.jpeg', c: ['#ECE9E3', '#7B7D74'] }*/] },
+  { name: 'Brow', cover: 'static/stories/brow-capa.jpeg', slides: [
+    { t: 'Brow Lumination', img: 'static/stories/brow-1.jpeg', c: ['#F3E4DA', '#B87350'] }, 
+    /*{ t: 'Pele renovada', img: 'static/stories/design-1.jpeg', c: ['#ECE9E3', '#9A5D3F'] }*/] },
 ];
 
 const REVIEWS = [
-  ['Minhas sobrancelhas nunca ficaram tão bonitas e naturais!', 'Cliente 1'],
+  ['Minhas sobrancelhas nunca ficaram tão bonitas e naturais!', 'Thays A.'],
   ['Atendimento delicado e ambiente muito aconchegante.', 'Cliente 2'],
   ['A limpeza de pele deixou meu rosto renovado. Recomendo!', 'Cliente 3'],
   ['Agendei pelo site em segundos. Super prático!', 'Cliente 4'],
