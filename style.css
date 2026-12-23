@@ -423,3 +423,6 @@ footer .links span,footer .links a{display:inline-flex;align-items:center;gap:.6
 .admin .toast.on{opacity:1;transform:translate(-50%,0)}
 
 @media(prefers-reduced-motion:reduce){.admin *{animation:none!important;transition:none!important}}
+
+.remember{display:flex;align-items:center;gap:.6rem;font-size:.85rem;cursor:pointer}
+.remember input{accent-color:#B87350;width:18px;height:18px}

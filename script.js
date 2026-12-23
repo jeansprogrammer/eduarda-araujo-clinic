@@ -6,6 +6,10 @@ const CONFIG = {
   mapa: ''                                            // ⚠️ link do Google Maps
 };
 
+const SAVE_KEY = 'ea_cliente';
+const loadClient = () => { try { return JSON.parse(localStorage.getItem(SAVE_KEY)) || null; } catch { return null; } };
+const saveClient = c => { try { c ? localStorage.setItem(SAVE_KEY, JSON.stringify(c)) : localStorage.removeItem(SAVE_KEY); } catch { } };
+
 /* ============ UTILITÁRIOS ============ */
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -30,6 +34,8 @@ let SERVICES = [
   { id: 'design', name: 'Design de sobrancelha', desc: 'Formato desenhado para valorizar o seu rosto.', price: 40, mins: 60 },
   { id: 'design_henna', name: 'Design de sobrancelha com henna', desc: 'Preenche falhas e dá definição com efeito natural.', price: 45, mins: 60 },
   { id: 'design_tintura', name: 'Design de sobrancelha com tintura', desc: 'Cor uniforme e fios realçados por mais tempo.', price: 55, mins: 60 },
+  { id: 'micropigmentacao', name: 'Micropigmentação', desc: 'Sobrancelhas definidas e preenchidas por muito mais tempo.', price: 350, mins: 60 },
+  { id: 'brow_lamination', name: 'Brow Lamination', desc: 'Fios alinhados e volume para sobrancelhas mais cheias.', price: 80, mins: 60 },
 ];
 
 const STORIES = [
@@ -269,6 +275,8 @@ function initBooking() {
       return;
     }
 
+    saveClient($('#lembrar').checked ? { nome, tel: $('#tel').value } : null);
+
     if (CONFIG.webhook) {
       try { await fetch(CONFIG.webhook, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) }); }
       catch (_) { /* segue para a tela de sucesso; a cliente ainda pode usar o botão do WhatsApp */ }
@@ -292,6 +300,10 @@ function initBooking() {
     scrollTo({ top: 0, behavior: 'smooth' });
     btn.textContent = 'Confirmar agendamento';
   });
+
+    const saved = loadClient();
+  if (saved) { $('#nome').value = saved.nome || ''; $('#tel').value = saved.tel || ''; }
+  $('#lembrar').addEventListener('change', e => { if (!e.target.checked) saveClient(null); });
 
   renderSlots(); renderSum();
 }
