@@ -99,6 +99,7 @@ header{position:sticky;top:0;z-index:50;background:rgba(247,245,241,.88);backdro
 .card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:1.8rem;transition:.3s;display:flex;flex-direction:column;gap:.5rem}
 .card:hover{transform:translateY(-4px);box-shadow:0 20px 40px -24px rgba(78,80,73,.4);border-color:var(--rose)}
 .card h3{font-size:2rem}
+.card h3{hyphens:manual;overflow-wrap:break-word}
 .card p{color:var(--muted);font-size:.92rem;flex:1}
 .card .meta{display:flex;justify-content:space-between;align-items:baseline;margin-top:1rem;padding-top:1rem;border-top:1px dashed var(--line);font-size:.8rem;color:var(--muted)}
 .card .meta b{font-family:var(--serif);font-size:1.85rem;color:var(--taupe);font-weight:600}

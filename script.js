@@ -54,8 +54,9 @@ const REVIEWS = [
 
 /* ============ PÁGINA INICIAL (index.html) ============ */
 function initHome() {
+  const brk = n => n.replace(/^Micropigmentação$/i, 'Micro&shy;pigmentação');
   $('#svcGrid').innerHTML = SERVICES.map(s => `
-    <a class="card rv" href="agendamento.html?s=${s.id}"><h3>${s.name}</h3><p>${s.desc}</p>
+    <a class="card rv" href="agendamento.html?s=${s.id}"><h3>${brk(s.name)}</h3><p>${s.desc}</p>
     <div class="meta"><span>⏱ ${dur(s.mins)}</span><b>${fmt(s.price)}</b></div><span class="go">Agendar →</span></a>`).join('');
 
   $('#rev').innerHTML = REVIEWS.map((r, i) => `
