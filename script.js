@@ -55,9 +55,9 @@ const STORIES = [
 
 const REVIEWS = [
   ['Minhas sobrancelhas nunca ficaram tão bonitas e naturais!', 'Thays A.'],
-  ['Atendimento delicado e ambiente muito aconchegante.', 'Cliente 2'],
-  ['A limpeza de pele deixou meu rosto renovado. Recomendo!', 'Cliente 3'],
-  ['Agendei pelo site em segundos. Super prático!', 'Cliente 4'],
+  ['Atendimento delicado e ambiente muito aconchegante.', 'Natália R.'],
+  ['A limpeza de pele deixou meu rosto renovado. Recomendo!', 'Jamile M.'],
+  ['Agendei pelo site em segundos. Super prático!', 'Jacielle T.'],
 ];
 
 /* ============ PÁGINA INICIAL (index.html) ============ */
