@@ -34,8 +34,8 @@ let SERVICES = [
   { id: 'design', name: 'Design de sobrancelha', desc: 'Formato desenhado para valorizar o seu rosto.', price: 40, mins: 60 },
   { id: 'design_henna', name: 'Design de sobrancelha com henna', desc: 'Preenche falhas e dá definição com efeito natural.', price: 45, mins: 60 },
   { id: 'design_tintura', name: 'Design de sobrancelha com tintura', desc: 'Cor uniforme e fios realçados por mais tempo.', price: 55, mins: 60 },
-  { id: 'micropigmentacao', name: 'Micropigmentação', desc: 'Sobrancelhas definidas e preenchidas por muito mais tempo.', price: 350, mins: 60 },
-  { id: 'brow_lamination', name: 'Brow Lamination', desc: 'Fios alinhados e volume para sobrancelhas mais cheias.', price: 80, mins: 60 },
+  { id: 'micropigmentacao', name: 'Micropigmentação', desc: 'Sobrancelhas definidas e preenchidas por muito mais tempo.', price: 350, mins: 90 },
+  { id: 'brow_lamination', name: 'Brow Lamination', desc: 'Fios alinhados e volume para sobrancelhas mais cheias.', price: 80, mins: 90 },
 ];
 
 const STORIES = [
